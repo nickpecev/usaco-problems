@@ -17,17 +17,12 @@ int main() {
         cin >> cows[i];
     }
 
-    int previous = cows[N - 1];
-    int current;
     int needed = 0;
 
-    for (int i = N - 1; i >= 0; i--) {
-        current = cows[i];
-        if (current > previous) {
+    for (int i = N - 2; i >= 0; i--) {
+        if (cows[i] > cows[i + 1]) {
             needed = i + 1;
             break;
-        } else {
-            previous = current;
         }
     }
 
